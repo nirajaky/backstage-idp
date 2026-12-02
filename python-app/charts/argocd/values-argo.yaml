@@ -16,7 +16,7 @@ applicationSet:
 
 
 global:
-  domain: python-app.test.com
+  domain: argocd.test.com
 
 certificate:
   enabled: true
