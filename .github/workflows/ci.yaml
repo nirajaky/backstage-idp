@@ -1,4 +1,4 @@
-name: ci
+name: cicd
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   ci:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       -
         name: Checkout repository
@@ -32,3 +32,14 @@ jobs:
           context: ./python-app
           push: true
           tags: nirajaky/python-app:${{ env.COMMIT_ID }}
+
+  cd:
+    needs: ci
+    runs-on: self-hosted
+    steps:
+      - 
+        name: Argocd app sync
+        shell: bash
+        run: |
+          argocd login argocd-server.argocd --insecure --grpc-web --username admin --password ${{ secrets.ARGOCD_PASSWORD }}
+          argocd app sync python-app
